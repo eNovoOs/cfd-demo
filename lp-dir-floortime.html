@@ -233,4 +233,19 @@ document.addEventListener('click', function (e) {
 
 <footer><div class="w"><img src="assets/logo-white-outline.png" alt=""><div>Child &amp; Family Development<br>350 Ramapo Valley Rd, Suite 100, Oakland, NJ 07436<br><a href="tel:9738309248">973-830-9248</a><br><a href="privacy.html" style="text-decoration:underline">Privacy policy</a></div></div></footer>
 <div class="sticky"><a class="btn navy" href="#book">Book a free consultation</a></div>
+<script>
+/* The sticky bar is fixed to the bottom on mobile. Now that the calendar is embedded
+   in #book, leaving the bar up would cover the time slots and the confirm button, so
+   hide it whenever the booking section is on screen. */
+(function () {
+  var bar = document.querySelector('.sticky');
+  var book = document.getElementById('book');
+  if (!bar || !book || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    /* A fast scroll delivers several entries in one batch, oldest first, so read
+       the last one. Reading entries[0] leaves the bar up on a quick flick. */
+    bar.style.display = entries[entries.length - 1].isIntersecting ? 'none' : '';
+  }, { threshold: 0 }).observe(book);
+})();
+</script>
 </body></html>
