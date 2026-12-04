@@ -220,14 +220,15 @@ document.addEventListener('click', function (e) {
 
 <section class="final" id="book"><div class="w split" style="align-items:center"><div>
 <h2>Visit our space.<br>Meet our team.</h2>
-<p class="lede">Book a free consultation and tour. Pick a time on the next screen. We also email you the booking link, and remind you before your visit.</p></div>
+<p class="lede">Book a free consultation. Pick a day and time below. We email you the booking link, and remind you before your visit.</p>
+<p class="note">For children ages 3 to 6 with an autism diagnosis, in Oakland, New Jersey.</p></div>
 <div class="form cal" data-clarity-mask="true" style="text-align:center">
-<!-- Linked, not embedded. A cross-site calendar iframe renders blank in Safari
-     (Prevent Cross-Site Tracking) and under ad blockers. book.html loads the hosted
-     calendar as a first-party context, which works in every browser. -->
-<p class="note" style="margin-bottom:18px">Choose a consultation or a tour, then pick a day and time. It takes about a minute.</p>
-<a class="btn navy" href="book.html" style="display:inline-block;font-size:17px;padding:16px 34px">Pick a time &rarr;</a>
-<p class="note" style="margin-top:16px">Prefer to talk to someone? Call <a href="tel:9738309248">973-830-9248</a>.</p>
+<!-- Consultation calendar, embedded. A cross-site iframe can render blank in Safari
+     (Prevent Cross-Site Tracking) and under ad blockers, so the fallback link below
+     always opens the same calendar in a first-party context. On completion the
+     calendar redirects to /thank-you, which fires the Lead event. -->
+<div><iframe src="https://calendar.prospectconnect.ai/calendar/6ae2af8bf61274526d727446" title="Book a consultation with Child &amp; Family Development" loading="lazy"></iframe></div>
+<p class="note" style="margin-top:16px">Calendar not loading? <a href="https://calendar.prospectconnect.ai/calendar/6ae2af8bf61274526d727446">Open it in a new page</a>. Prefer to talk to someone? Call <a href="tel:9738309248">973-830-9248</a>.</p>
 </div></div></section>
 
 <footer><div class="w"><img src="assets/logo-white-outline.png" alt=""><div>Child &amp; Family Development<br>350 Ramapo Valley Rd, Suite 100, Oakland, NJ 07436<br><a href="tel:9738309248">973-830-9248</a><br><a href="privacy.html" style="text-decoration:underline">Privacy policy</a></div></div></footer>
