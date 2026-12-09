@@ -342,6 +342,84 @@ body { padding-bottom: calc(var(--launcher) + var(--space-5)); }
 }
 #chatbot-iframe-container { z-index: 50; }
 
+/* Ad relaunch look. Spacing tokens above stay as they are. */
+:root {
+  --navy: #29376F;
+  --navy2: #34447F;
+  --ink: #29376F;
+  --yellow: #F2C531;
+  --yellow-hover: #E3B62A;
+  --green: #98C47C;
+  --teal: #8DC1CB;
+  --sky: #8DC1CB;
+  --coral: #EC7A6F;
+  --pink: #E38A9C;
+  --cloud: #EEF2FA;
+  --cloud2: #DFE7F5;
+  --slate: #8C95B5;
+  --slate-body: #3A456E;
+  --mist: #DFE7F5;
+  --sun: #F2C531;
+}
+body {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  color: var(--navy);
+  background: #fff;
+}
+h1, h2, h3, .btn, nav, .eb, button, summary {
+  font-family: Poppins, sans-serif;
+}
+h1, h2 { font-weight: 800; letter-spacing: -0.01em; }
+.serif, .quote, .steps em, .cards em {
+  font-family: Fraunces, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 96;
+}
+a.btn.navy, .btn.navy, a.btn.white, .btn.white {
+  background: var(--yellow) !important;
+  color: var(--navy) !important;
+}
+a.btn.navy:hover, .btn.navy:hover, a.btn.white:hover, .btn.white:hover {
+  background: var(--yellow-hover) !important;
+  color: var(--navy) !important;
+}
+.btn.ghost { background: transparent; color: var(--navy); border-color: var(--navy); }
+header { background: #fff; }
+footer { background: var(--navy); }
+.hero, .hero.short, .hero.plain { background: var(--cloud); }
+.cards > div, .pc, .ladder div {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 14px 34px rgba(20, 30, 70, .1);
+}
+.hero .pic, .pic, .founder .pic {
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(20, 30, 70, .16);
+}
+.facts { background: #fff; }
+.eb { color: var(--navy); }
+.eb i { background: var(--yellow); }
+.chat-launcher { background: var(--yellow); color: var(--navy); }
+.skip:focus { background: var(--navy); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline-color: var(--navy);
+}
+body.theme-dir .hero, body.theme-dir .hero.short {
+  background: var(--navy);
+  color: #fff;
+}
+body.theme-dir .hero h1,
+body.theme-dir .hero .lede,
+body.theme-dir .hero .eb { color: #fff; }
+body.theme-dir .hero .note { color: #DFE7F5; }
+body.theme-dir .hero .eb i { background: var(--yellow); }
+body.theme-dir .hero .btn.ghost { color: #fff; border-color: #fff; background: transparent; }
+footer a:focus-visible, .benefits a:focus-visible, .benefits button:focus-visible {
+  outline-color: var(--yellow);
+}
+
 @media (min-width: 1320px) {
   .chat-launcher {
     right: max(var(--space-3), calc((100vw - var(--container)) / 2 - 72px));
