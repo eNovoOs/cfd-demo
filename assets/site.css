@@ -19,6 +19,8 @@
   --section-sm: 48px;
   --grid-gap: 24px;
   --launcher: 56px;
+  --card-pad: var(--space-4);
+  --card-pad-sm: var(--space-3);
 }
 
 .w {
@@ -79,12 +81,9 @@ footer a:focus-visible,
 section {
   padding-block: var(--section) !important;
 }
-main > section + section {
-  padding-top: 0 !important;
-}
 h1 { margin: 0; }
-h2 { margin: 0 0 var(--space-2); }
-h3 { margin: 0 0 var(--space-1); }
+h2 { margin: 0 0 var(--space-3); }
+h3 { margin: 0 0 var(--space-2); }
 .hero .eb { margin: 0 0 var(--space-2); }
 .hero h1 { margin: 0 0 var(--space-3); text-wrap: pretty; }
 .hero .lede { margin: 0; max-width: 38rem; }
@@ -147,7 +146,7 @@ p + p,
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 100%;
 }
-.facts div { padding: var(--space-3); }
+.facts > div { padding: var(--card-pad); }
 .hero + .w:has(.facts),
 main > .w:has(.facts) {
   margin-bottom: var(--section);
@@ -342,6 +341,113 @@ body { padding-bottom: calc(var(--launcher) + var(--space-5)); }
 }
 #chatbot-iframe-container { z-index: 50; }
 
+/* Ad relaunch look. Spacing tokens above stay as they are. */
+:root {
+  --navy: #29376F;
+  --navy2: #34447F;
+  --ink: #29376F;
+  --yellow: #F2C531;
+  --yellow-hover: #E3B62A;
+  --green: #98C47C;
+  --teal: #8DC1CB;
+  --sky: #8DC1CB;
+  --coral: #EC7A6F;
+  --pink: #E38A9C;
+  --cloud: #EEF2FA;
+  --cloud2: #DFE7F5;
+  --slate: #8C95B5;
+  --slate-body: #3A456E;
+  --mist: #DFE7F5;
+  --sun: #F2C531;
+}
+body {
+  font-family: Poppins, sans-serif;
+  font-weight: 500;
+  color: var(--navy);
+  background: #fff;
+}
+h1, h2, h3, .btn, nav, .eb, button, summary {
+  font-family: Poppins, sans-serif;
+}
+h1, h2 { font-weight: 800; letter-spacing: -0.01em; }
+.serif, .quote, .steps em, .cards em {
+  font-family: Fraunces, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 96;
+}
+a.btn.navy, .btn.navy, a.btn.white, .btn.white {
+  background: var(--yellow) !important;
+  color: var(--navy) !important;
+}
+a.btn.navy:hover, .btn.navy:hover, a.btn.white:hover, .btn.white:hover {
+  background: var(--yellow-hover) !important;
+  color: var(--navy) !important;
+}
+.btn.ghost { background: transparent; color: var(--navy); border-color: var(--navy); }
+header { background: #fff; }
+footer { background: var(--navy); }
+.hero, .hero.short, .hero.plain { background: var(--cloud); }
+.cards > div, .pc, .ladder div {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 14px 34px rgba(20, 30, 70, .1);
+}
+.hero .pic, .pic, .founder .pic {
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(20, 30, 70, .16);
+}
+.facts { background: #fff; }
+.eb { color: var(--navy); }
+.eb i { background: var(--yellow); }
+.chat-launcher { background: var(--yellow); color: var(--navy); }
+.skip:focus { background: var(--navy); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline-color: var(--navy);
+}
+body.theme-dir .hero, body.theme-dir .hero.short {
+  background: var(--navy);
+  color: #fff;
+}
+body.theme-dir .hero h1,
+body.theme-dir .hero .lede,
+body.theme-dir .hero .eb { color: #fff; }
+body.theme-dir .hero .note { color: #DFE7F5; }
+body.theme-dir .hero .eb i { background: var(--yellow); }
+body.theme-dir .hero .btn.ghost { color: #fff; border-color: #fff; background: transparent; }
+footer a:focus-visible, .benefits a:focus-visible, .benefits button:focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* Inner padding for every boxed surface. 32px desktop, from --card-pad. */
+.cards > div,
+.pc,
+.ladder > div,
+.steps > div,
+.facts > div,
+.price > div,
+.tq > div,
+.form,
+.formcard,
+.calcard,
+.cal,
+.side,
+.secure,
+.home-quotes figure {
+  padding: var(--card-pad) !important;
+}
+.faq details,
+.posts a {
+  padding-block: var(--card-pad) !important;
+}
+.cards .btn,
+.pc .btn,
+.ladder .btn,
+.steps .btn {
+  margin-top: var(--space-4);
+}
+footer { padding-block: var(--section-sm) !important; }
+
 @media (min-width: 1320px) {
   .chat-launcher {
     right: max(var(--space-3), calc((100vw - var(--container)) / 2 - 72px));
@@ -410,7 +516,6 @@ body { padding-bottom: calc(var(--launcher) + var(--space-5)); }
   .hero h1 { font-size: 44px; }
   .hero, .hero.short, .hero.plain { padding-block: var(--section-md) !important; }
   section { padding-block: var(--section-md) !important; }
-  main > section + section { padding-top: 0 !important; }
   .facts { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
@@ -419,9 +524,8 @@ body { padding-bottom: calc(var(--launcher) + var(--space-5)); }
 
 @media (max-width: 760px) {
   .w { padding-inline: var(--gutter-sm); }
-  .hero, .hero.short, .hero.plain { padding: var(--space-4) 0 var(--section-sm) !important; }
+  .hero, .hero.short, .hero.plain { padding: var(--section-sm) 0 !important; }
   section { padding-block: var(--section-sm) !important; }
-  main > section + section { padding-top: 0 !important; }
   .hero .w:has(.pic),
   .split,
   .founder,
@@ -435,4 +539,30 @@ body { padding-bottom: calc(var(--launcher) + var(--space-5)); }
   .home-quotes { grid-template-columns: 1fr !important; }
   .calcard iframe, .cal iframe { height: 480px !important; }
   header .w { padding: 8px 20px; }
+  .cards > div,
+  .pc,
+  .ladder > div,
+  .steps > div,
+  .facts > div,
+  .price > div,
+  .tq > div,
+  .form,
+  .formcard,
+  .calcard,
+  .cal,
+  .side,
+  .secure,
+  .home-quotes figure {
+    padding: var(--card-pad-sm) !important;
+  }
+  .faq details,
+  .posts a {
+    padding-block: var(--card-pad-sm) !important;
+  }
+  body:has(.sticky) {
+    padding-bottom: calc(96px + var(--launcher) + var(--space-2));
+  }
+  body:has(.sticky) .chat-launcher {
+    bottom: 96px;
+  }
 }
