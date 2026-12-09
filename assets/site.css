@@ -1,7 +1,32 @@
-/* Shared header, footer, type, buttons, and accessibility rules.
+/* Shared layout, type, and accessibility.
    Loaded after each page stylesheet so equal selectors here win. */
 
-:root { --slate-body: #3F5273; }
+:root {
+  --slate-body: #3F5273;
+  --container: 1260px;
+  --gutter: 40px;
+  --gutter-md: 32px;
+  --gutter-sm: 20px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 80px;
+  --section: 80px;
+  --section-md: 64px;
+  --section-sm: 48px;
+  --grid-gap: 24px;
+  --launcher: 56px;
+}
+
+.w {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
 
 .skip {
   position: absolute;
@@ -45,6 +70,90 @@ footer a:focus-visible,
 .meta, .posts .meta, .post .meta, .swipe, .ladder em, .ladder7 em { font-size: 13px; }
 .tagfree { font-size: 12px; }
 
+/* One vertical rhythm. Inline page padding cannot override these. */
+.hero,
+.hero.short,
+.hero.plain {
+  padding: var(--space-5) 0 var(--section) !important;
+}
+section {
+  padding-block: var(--section) !important;
+}
+main > section + section {
+  padding-top: 0 !important;
+}
+h1 { margin: 0; }
+h2 { margin: 0 0 var(--space-2); }
+h3 { margin: 0 0 var(--space-1); }
+.hero .eb { margin: 0 0 var(--space-2); }
+.hero h1 { margin: 0 0 var(--space-3); }
+.hero .lede { margin: 0; max-width: 38rem; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.hero .note,
+.note { margin-top: var(--space-2); }
+.hero .w:has(.pic) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--grid-gap);
+  align-items: center;
+}
+.hero .w:not(:has(.pic)) {
+  display: block;
+  max-width: var(--container);
+}
+.hero .pic,
+.hero.short .pic {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 7;
+  max-height: none;
+}
+.split,
+.founder,
+.cards,
+.steps,
+.layout,
+.posts,
+.home-quotes,
+.people {
+  gap: var(--grid-gap);
+}
+.split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+}
+.founder {
+  grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+  align-items: center;
+}
+.founder h3,
+.founder h2.person { margin-top: var(--space-3); }
+.cards,
+.steps,
+.ladder,
+.people,
+.posts,
+.home-quotes { margin-top: var(--space-4); }
+.cards { gap: var(--grid-gap); }
+p + p,
+.sm + .sm,
+.bio + .bio,
+.side p + p { margin-top: var(--space-2); }
+.side .vis,
+.side h2 + h2,
+.sidehead + .sidehead { margin-top: var(--space-4); }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+.facts div { padding: var(--space-3); }
+.hero + .w:has(.facts),
+main > .w:has(.facts) {
+  margin-bottom: var(--section);
+}
+.cta { margin-top: var(--space-4); }
+
 .btn {
   min-height: 48px;
   min-width: 44px;
@@ -55,17 +164,20 @@ a.btn.navy:hover, .btn.navy:hover { background: #223066; }
 section { padding: 72px 0; }
 
 header .w {
+  display: flex;
   height: auto;
   justify-content: flex-start;
   align-items: center;
-  gap: 12px;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+  min-width: 0;
 }
-header .w > a:first-child { margin-right: auto; flex: 0 0 auto; line-height: 0; }
-header img { width: 182px; height: 106px; }
-header nav { gap: 14px; }
-header nav .btn { padding: 12px 16px; }
+header .w > a:first-child { margin-right: 0; flex: 0 0 auto; line-height: 0; }
+header img { width: 180px; height: 105px; object-fit: contain; }
+header nav { margin-left: auto; gap: var(--space-2); flex: 0 0 auto; }
+header nav .btn { padding: 12px 18px; flex-shrink: 0; white-space: nowrap; }
+.head-phone { flex-shrink: 0; }
+.head-phone { margin-left: var(--space-2); }
 
 .head-phone {
   display: inline-flex;
@@ -155,9 +267,10 @@ footer .w {
   gap: 40px;
 }
 footer img {
-  flex: 0 0 182px;
-  width: 182px;
-  height: 106px;
+  flex: 0 0 180px;
+  width: 180px;
+  height: 105px;
+  object-fit: contain;
 }
 footer .links { gap: 0 22px; }
 footer .links a {
@@ -209,12 +322,13 @@ footer .links a {
 .more-stories { margin-top: 22px; }
 .more-stories a { color: var(--navy); font-weight: 700; }
 
+body { padding-bottom: calc(var(--launcher) + var(--space-5)); }
 .chat-launcher {
   position: fixed;
-  right: 16px;
-  bottom: 16px;
-  width: 56px;
-  height: 56px;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  width: var(--launcher);
+  height: var(--launcher);
   border-radius: 50%;
   border: 0;
   background: #2B3A7A;
@@ -228,7 +342,13 @@ footer .links a {
 }
 #chatbot-iframe-container { z-index: 50; }
 
-@media (max-width: 1240px) {
+@media (min-width: 1320px) {
+  .chat-launcher {
+    right: max(var(--space-3), calc((100vw - var(--container)) / 2 - 72px));
+  }
+}
+
+@media (max-width: 1279px) {
   button.mb { display: flex; }
   header .w { flex-wrap: wrap; }
   header .w > a:first-child { margin-right: 0; }
@@ -280,14 +400,29 @@ footer .links a {
   .head-phone-icon { display: block; }
 }
 
-@media (min-width: 1241px) {
+@media (min-width: 1280px) {
   header nav { display: flex !important; }
   button.mb { display: none !important; }
 }
 
+@media (max-width: 1100px) {
+  .w { padding-inline: var(--gutter-md); }
+  .hero, .hero.short, .hero.plain { padding-block: var(--section-md) !important; }
+  section { padding-block: var(--section-md) !important; }
+  main > section + section { padding-top: 0 !important; }
+  .facts { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 760px) {
-  body { padding-bottom: 84px; }
-  section { padding: 48px 0; }
+  .w { padding-inline: var(--gutter-sm); }
+  .hero, .hero.short, .hero.plain { padding: var(--space-4) 0 var(--section-sm) !important; }
+  section { padding-block: var(--section-sm) !important; }
+  main > section + section { padding-top: 0 !important; }
+  .hero .w:has(.pic),
+  .split,
+  .founder,
+  .layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .hero .cta { flex-direction: column; align-items: stretch; }
   .layout { grid-template-columns: minmax(0, 1fr) !important; }
   .formcard, .side, .calcard { min-width: 0; max-width: 100%; }
   .formcard .btn, .calcard .btn { white-space: normal; }
