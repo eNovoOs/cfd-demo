@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thank you | DIR/Floortime Day Program, Child &amp; Family Development</title>
+<title>Thank you | DIR/Floortime Day Program</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
@@ -163,10 +163,7 @@ document.addEventListener('click', function (e) {
   // A button can name its own event. Links that sit outside the booking
   // funnel, such as the client portal, must not land in ViewContent.
   if (b.dataset.fbEvent) { fbq('trackCustom', b.dataset.fbEvent); return; }
-  fbq('track', 'ViewContent', {
-    content_name: (b.textContent || '').trim().slice(0, 80),
-    content_category: document.title.split('|')[0].trim()
-  });
+  fbq('track', 'ViewContent');
 }, true);
 </script>
 <script>
@@ -182,10 +179,13 @@ document.addEventListener('click', function (e) {
   if (typeof fbq === 'function') fbq('track', 'Lead');
 })();
 </script>
+<link rel="stylesheet" href="/assets/site.css">
 </head><body>
+<a class="skip" href="#main">Skip to content</a>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1161526882203012&ev=PageView&noscript=1" alt=""></noscript>
 
-<header><div class="w"><img src="assets/logo-color.png" alt="Child &amp; Family Development"></div></header>
+<header><div class="w"><a href="/"><img src="/assets/logo-color.png" alt="Child &amp; Family Development" width="182" height="106"></a><a class="head-phone" href="tel:9738309248" aria-label="Call 973-830-9248"><svg class="head-phone-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"></path></svg><span class="head-phone-num">973-830-9248</span></a></div></header>
+<main id="main">
 
 <div class="hero plain" id="book"><div class="w"><div>
 <div class="eb"><i></i>Consultation booked</div>
@@ -197,7 +197,7 @@ document.addEventListener('click', function (e) {
 <h2>What happens next</h2>
 <div class="cards c3">
 <div><em>1</em><h3>A confirmation by email</h3><p class="sm">Your booking details, the address, and a reminder before your visit.</p></div>
-<div><em>2</em><h3>Your visit</h3><p class="sm">A free consultation and a tour of the room. Come with your questions.</p></div>
+<div><em>2</em><h3>Your visit</h3><p class="sm">A free consultation by phone or video, or a tour of our space, depending on what you booked. Come with your questions.</p></div>
 <div><em>3</em><h3>Next steps, together</h3><p class="sm">If it looks like a fit, we talk through the program and, for the day program and individual therapies, verify your out-of-network benefits before anything starts.</p></div></div></div></section>
 
 <section style="padding-top:0"><div class="w split"><div>
@@ -210,12 +210,8 @@ document.addEventListener('click', function (e) {
 <p class="sm" style="margin-top:22px">At the visit, expect a relaxed conversation and a look at the room where your child would spend the day.</p>
 </div></div></section>
 
-<footer><div class="w"><img src="assets/logo-white-outline.png" alt=""><div>350 Ramapo Valley Rd, Suite 100, Oakland, NJ 07436 &nbsp;·&nbsp; <a href="tel:9738309248">973-830-9248</a><br><a href="privacy.html" style="text-decoration:underline">Privacy policy</a>
+</main>
+<footer><div class="w"><img src="/assets/logo-white-outline.png" alt="" width="182" height="106"><div>350 Ramapo Valley Rd, Suite 100, Oakland, NJ 07436 &nbsp;·&nbsp; <a href="tel:9738309248">973-830-9248</a><br><a href="/privacy" style="text-decoration:underline">Privacy policy</a><br><a href="https://www.instagram.com/child.fam.dev.nj" target="_blank" rel="noopener">Instagram</a>
 </div></div></footer>
-<script type="text/javascript" src="https://platform.osenovo.com/assets/scripts/prospectconnect-integrate-widgets.js"></script>
-<script>
-  createBot({
-    botId: "6af49f743ee26ae57aba18cd"
-    });
-</script>
+<script src="/assets/site.js" defer></script>
 </body></html>
