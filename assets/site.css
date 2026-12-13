@@ -18,7 +18,6 @@
   --section-md: 64px;
   --section-sm: 48px;
   --grid-gap: 24px;
-  --launcher: 56px;
   --card-pad: var(--space-4);
   --card-pad-sm: var(--space-3);
 }
@@ -321,24 +320,6 @@ footer .links a {
 .more-stories { margin-top: 22px; }
 .more-stories a { color: var(--navy); font-weight: 700; }
 
-body { padding-bottom: calc(var(--launcher) + var(--space-5)); }
-.chat-launcher {
-  position: fixed;
-  right: var(--space-3);
-  bottom: var(--space-3);
-  width: var(--launcher);
-  height: var(--launcher);
-  border-radius: 50%;
-  border: 0;
-  background: #2B3A7A;
-  color: #fff;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(28, 35, 64, .25);
-}
 #chatbot-iframe-container { z-index: 50; }
 
 /* Ad relaunch look. Spacing tokens above stay as they are. */
@@ -456,7 +437,6 @@ footer .foot-bottom p { margin: 0; }
 .facts { background: #fff; }
 .eb { color: var(--navy); }
 .eb i { background: var(--yellow); }
-.chat-launcher { background: var(--yellow); color: var(--navy); }
 .skip:focus { background: var(--navy); }
 a:focus-visible, button:focus-visible, summary:focus-visible {
   outline-color: var(--navy);
@@ -503,12 +483,6 @@ footer a:focus-visible, .benefits a:focus-visible, .benefits button:focus-visibl
   margin-top: var(--space-4);
 }
 footer { padding-block: var(--section-sm) !important; }
-
-@media (min-width: 1320px) {
-  .chat-launcher {
-    right: max(var(--space-3), calc((100vw - var(--container)) / 2 - 72px));
-  }
-}
 
 @media (max-width: 1279px) {
   button.mb { display: flex; }
@@ -619,9 +593,6 @@ footer { padding-block: var(--section-sm) !important; }
     padding-block: var(--card-pad-sm) !important;
   }
   body:has(.sticky) {
-    padding-bottom: calc(96px + var(--launcher) + var(--space-2));
-  }
-  body:has(.sticky) .chat-launcher {
-    bottom: 96px;
+    padding-bottom: calc(96px + var(--space-3));
   }
 }
