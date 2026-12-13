@@ -446,6 +446,13 @@ footer .foot-bottom p { margin: 0; }
   border-radius: 28px;
   box-shadow: 0 18px 40px rgba(20, 30, 70, .16);
 }
+/* Home hero only. Zoom toward the play so the headphones are not the first thing in frame. */
+.hero .pic img.home-hero {
+  object-fit: cover;
+  object-position: 58% 40%;
+  transform: scale(1.28);
+  transform-origin: 60% 38%;
+}
 .facts { background: #fff; }
 .eb { color: var(--navy); }
 .eb i { background: var(--yellow); }
