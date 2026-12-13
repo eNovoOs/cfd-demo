@@ -386,7 +386,56 @@ a.btn.navy:hover, .btn.navy:hover, a.btn.white:hover, .btn.white:hover {
 }
 .btn.ghost { background: transparent; color: var(--navy); border-color: var(--navy); }
 header { background: #fff; }
-footer { background: var(--navy); }
+footer { background: var(--navy); color: #DFE7F5; }
+footer .w.foot {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) 1fr 1fr 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+footer .foot-brand img { width: 180px; height: 105px; }
+footer .foot-brand p {
+  margin: var(--space-3) 0 0;
+  max-width: 28ch;
+  color: #DFE7F5;
+  font-size: 16px;
+  line-height: 1.5;
+}
+footer .foot-label {
+  margin: 0 0 var(--space-2);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+footer .foot-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+footer .foot-col a,
+footer .foot-bottom a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+footer .foot-col p { margin: var(--space-1) 0 0; color: #DFE7F5; font-size: 16px; line-height: 1.5; }
+footer .w.foot-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  color: #DFE7F5;
+  font-size: 15px;
+}
+footer .foot-bottom p { margin: 0; }
 .hero, .hero.short, .hero.plain { background: var(--cloud); }
 .cards > div, .pc, .ladder div {
   background: #fff;
@@ -513,6 +562,7 @@ footer { padding-block: var(--section-sm) !important; }
 
 @media (max-width: 1100px) {
   .w { padding-inline: var(--gutter-md); }
+  footer .w.foot { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
   .hero h1 { font-size: 44px; }
   .hero, .hero.short, .hero.plain { padding-block: var(--section-md) !important; }
   section { padding-block: var(--section-md) !important; }
@@ -534,7 +584,9 @@ footer { padding-block: var(--section-sm) !important; }
   .layout { grid-template-columns: minmax(0, 1fr) !important; }
   .formcard, .side, .calcard { min-width: 0; max-width: 100%; }
   .formcard .btn, .calcard .btn { white-space: normal; }
-  footer .w { flex-direction: column; align-items: flex-start; gap: 24px; }
+  footer .w.foot,
+  footer .w.foot-bottom { grid-template-columns: 1fr; }
+  footer .w.foot-bottom { flex-direction: column; align-items: flex-start; }
   .ladder7 { grid-template-columns: 1fr; }
   .home-quotes { grid-template-columns: 1fr !important; }
   .calcard iframe, .cal iframe { height: 480px !important; }
