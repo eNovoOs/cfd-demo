@@ -1,3 +1,5 @@
+# All pages may be fetched, including thank-you and ad landing pages.
+# Those pages carry a noindex tag. Leaving them allowed lets that tag be read.
 User-agent: *
 Allow: /
 
