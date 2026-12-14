@@ -47,11 +47,12 @@
     "/lp-harbor-academy": true,
     "/lp-dir-floortime": true,
     "/lp-harbor-academy-thank-you": true,
-    "/lp-dir-floortime-thank-you": true
+    "/lp-dir-floortime-thank-you": true,
+    "/fairfield-thank-you": true
   };
   if (noChat[path]) return;
 
-  var quiet = path === "/book";
+  var quiet = path === "/book" || path === "/fairfield";
   var mobileQuery = window.matchMedia("(max-width: 760px)");
   var allowExpand = false;
   var loadedAt = 0;
