@@ -596,3 +596,197 @@ footer { padding-block: var(--section-sm) !important; }
     padding-bottom: calc(96px + var(--space-3));
   }
 }
+
+/* Fairfield opening. Kept after the mobile block so these base rules do not
+   override the 760px layout above. */
+a.announce {
+  display: block;
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 12px 20px;
+}
+a.announce:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+a.announce .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  vertical-align: 1px;
+}
+header nav a .new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px 2px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  vertical-align: 1px;
+}
+.ff-note { background: var(--cloud); padding: 28px 0 32px; }
+.ff-note .w { border-left: 6px solid var(--green); }
+.ff-note.p .w { border-left-color: var(--pink); }
+.ff-note p { margin: 0; max-width: 68ch; }
+.ff-note a { color: var(--navy); font-weight: 700; }
+footer .foot-col strong { color: #fff; }
+footer .foot-col p a {
+  display: inline;
+  min-height: 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chips span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--mist);
+  background: #fff;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cap { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: var(--slate-body); }
+.ph-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.ph-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  border: 2px dashed var(--mist);
+  background: var(--cloud);
+  color: var(--navy);
+  font-weight: 700;
+  text-align: center;
+  padding: 16px;
+}
+form.ff-form { position: relative; }
+form.ff-form fieldset { border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
+form.ff-form legend,
+form.ff-form .lbl { font-weight: 600; font-size: 15px; color: var(--navy); }
+form.ff-form legend { margin-bottom: 8px; }
+form.ff-form label,
+form.ff-form .lbl { display: block; margin: 16px 0 6px; }
+form.ff-form .hint { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: var(--slate-body); }
+form.ff-form input[type="text"],
+form.ff-form input[type="email"],
+form.ff-form input[type="tel"],
+form.ff-form select,
+form.ff-form textarea {
+  width: 100%;
+  min-height: 50px;
+  border: 1.5px solid var(--mist);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--navy);
+  background: #fff;
+}
+form.ff-form textarea { min-height: 120px; resize: vertical; }
+form.ff-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+form.ff-form .row label { margin-top: 16px; }
+form.ff-form .choices { display: flex; flex-direction: column; gap: 4px; }
+form.ff-form .choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  min-height: 44px;
+  font-weight: 500;
+}
+form.ff-form .choices input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; }
+form.ff-form .form-error {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--pink);
+  border-radius: 12px;
+  color: var(--navy);
+  background: #fff;
+}
+form.ff-form .legal { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--slate-body); }
+form.ff-form .legal a { color: var(--navy); font-weight: 700; }
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+button.btn.pink {
+  background: var(--pink) !important;
+  color: var(--navy) !important;
+  border: 0;
+  cursor: pointer;
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+button.btn.pink:hover { background: #d4768c !important; }
+button.btn.pink:disabled { opacity: 0.7; cursor: wait; }
+.band { background: var(--navy); }
+.band h2, .band p { color: #fff; }
+.band p { font-size: 19px; max-width: 36rem; }
+.pc a.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+.pc a.more:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  a.announce { font-size: 14px; text-align: left; }
+  form.ff-form .row,
+  .ph-grid { grid-template-columns: 1fr; }
+  form.ff-form button.btn.pink { width: 100%; }
+}
+
+/* The Fairfield nav item makes the desktop bar wider than a 1280px window.
+   Keep the full link row, tighten it, and show the phone as an icon until
+   there is room for the number beside it. */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  header nav { gap: 10px; font-size: 14px; }
+  header nav .btn { padding: 10px 12px; font-size: 14px; }
+  .head-phone {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border: 1.5px solid var(--mist);
+    border-radius: 12px;
+    margin-left: 8px;
+  }
+  .head-phone-num {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .head-phone-icon { display: block; }
+}
