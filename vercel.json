@@ -31,6 +31,8 @@
     { "source": "/verify-your-benefits", "destination": "/dir-floortime", "permanent": true },
     { "source": "/pricing-plans/list", "destination": "/harbor-academy", "permanent": true },
     { "source": "/contact", "destination": "/", "permanent": true },
-    { "source": "/playful-pathways-project", "destination": "/", "permanent": true }
+    { "source": "/playful-pathways-project", "destination": "/", "permanent": true },
+    { "source": "/pages-sitemap.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/blog-posts-sitemap.xml", "destination": "/sitemap.xml", "permanent": true }
   ]
 }
